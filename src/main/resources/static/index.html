@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle de Estoque de Espetos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Estoque de Espetos</h1>
+
+    <!-- Formulário para adicionar/editar espetos -->
+    <form id="formEspeto" aria-label="Formulário de estoque de espetos">
+      <label for="nome" class="sr-only">Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Nome" required autocomplete="off" />
+
+      <label for="tipo" class="sr-only">Tipo</label>
+      <input type="text" id="tipo" name="tipo" placeholder="Tipo" required autocomplete="off" />
+
+      <label for="quantidade" class="sr-only">Quantidade</label>
+      <!-- step="1" garante apenas inteiros -->
+      <input type="number" id="quantidade" name="quantidade" placeholder="Quantidade" required min="0" step="1" />
+
+      <label for="preco" class="sr-only">Preço</label>
+      <!-- step="0.01" permite números decimais -->
+      <input type="number" step="0.01" id="preco" name="preco" placeholder="Preço" required min="0" />
+
+        <!-- Novo campo de categoria -->
+    <select id="categoria" name="categoria" required>
+    <option value="">Selecione Categoria</option>
+    <option value="Compra">Compra</option>
+    <option value="Venda">Venda</option>
+    </select>
+      <button type="submit">Adicionar / Atualizar</button>
+    </form>
+
+    <!-- Tabela de estoque -->
+    <table aria-label="Tabela de estoque de espetos">
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Quantidade</th>
+          <th scope="col">Preço</th>
+          <th scope="col">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaCorpo">
+        <!-- Dados serão inseridos aqui pelo JS -->
+      </tbody>
+    </table>
+  </main>
+  !-- Botão Relatório -->
+<button id="btnRelatorio" type="button">Gerar Relatório</button>
+
+<!-- Tabela -->
+<table>
+
+  <tbody id="tabelaCorpo">
+    <!-- Linhas geradas pelo JS -->
+  </tbody>
+</table>
+
+  <script src="script.js"></script>
+</body>
+</html>
